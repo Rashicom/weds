@@ -12575,12 +12575,7 @@ textarea.form-control {
   margin-left: 0px;
 }
 
-@media (max-width: 767.98px) {
-  .timeline:before {
-    left: 0;
-    display: none;
-  }
-}
+
 
 .timeline>li {
   margin-bottom: 20px;
@@ -12633,12 +12628,7 @@ textarea.form-control {
   transform: rotate(1deg);
 }
 
-@media (max-width: 767.98px) {
-  .timeline>li>.timeline-panel {
-    width: 85%;
-    float: right;
-  }
-}
+
 
 .timeline>li>.timeline-badge {
   background-size: cover;
@@ -12663,14 +12653,7 @@ textarea.form-control {
   border-radius: 50%;
 }
 
-@media (max-width: 767.98px) {
-  .timeline>li>.timeline-badge {
-    width: 80px;
-    height: 80px;
-    margin-left: -15px;
-    left: 0;
-  }
-}
+
 
 .timeline>li.timeline-inverted>.timeline-panel {
   float: right;
