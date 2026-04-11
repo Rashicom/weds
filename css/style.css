@@ -12676,10 +12676,17 @@ textarea.form-control {
   float: right;
 }
 
+.timeline-heading h2 {
+  font-family: "Libre Caslon Text", serif;
+  font-size: 35px;
+  color: #f67e7d;
+}
+
 .timeline-title {
   margin-top: 0;
-  font-size: 24px;
+  font-size: 42px;
   color: #000000;
+  font-family: "Great Vibes", cursive;
   margin-bottom: 10px;
 }
 
