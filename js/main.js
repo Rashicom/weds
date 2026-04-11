@@ -337,28 +337,24 @@ $(document).ready(function () {
 		bgMusic.volume = 0.5;
 		var musicPlayed = false;
 
-		var playMusic = function () {
+		var attemptPlay = function () {
 			if (musicPlayed) return;
 			var playPromise = bgMusic.play();
 			if (playPromise !== undefined) {
 				playPromise.then(function () {
 					musicPlayed = true;
-					['click', 'touchstart', 'scroll', 'wheel', 'keydown', 'mousedown', 'pointerdown'].forEach(function (evt) {
-						window.removeEventListener(evt, playMusic, true);
-					});
+					document.removeEventListener('click', attemptPlay);
 				}).catch(function (error) {
-					// Still blocked by browser
+					console.log("Autoplay blocked by browser: ", error);
 				});
 			}
 		};
 
-		// Try playing immediately
-		playMusic();
+		// Click anywhere plays music
+		document.addEventListener('click', attemptPlay);
 
-		// Attach robust listeners to catch the very first interaction
-		['click', 'touchstart', 'scroll', 'wheel', 'keydown', 'mousedown', 'pointerdown'].forEach(function (evt) {
-			window.addEventListener(evt, playMusic, true);
-		});
+		// Attempt to play immediately on load
+		attemptPlay();
 	}
 });
 
