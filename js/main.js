@@ -331,3 +331,34 @@ AOS.init({
 
 })(jQuery);
 
+$(document).ready(function () {
+	var bgMusic = document.getElementById("bg-music");
+	if (bgMusic) {
+		bgMusic.volume = 0.5;
+		var musicPlayed = false;
+
+		var playMusic = function () {
+			if (musicPlayed) return;
+			var playPromise = bgMusic.play();
+			if (playPromise !== undefined) {
+				playPromise.then(function () {
+					musicPlayed = true;
+					['click', 'touchstart', 'scroll', 'wheel', 'keydown', 'mousedown', 'pointerdown'].forEach(function (evt) {
+						window.removeEventListener(evt, playMusic, true);
+					});
+				}).catch(function (error) {
+					// Still blocked by browser
+				});
+			}
+		};
+
+		// Try playing immediately
+		playMusic();
+
+		// Attach robust listeners to catch the very first interaction
+		['click', 'touchstart', 'scroll', 'wheel', 'keydown', 'mousedown', 'pointerdown'].forEach(function (evt) {
+			window.addEventListener(evt, playMusic, true);
+		});
+	}
+});
+
