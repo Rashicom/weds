@@ -12407,6 +12407,12 @@ textarea.form-control {
   margin-left: 40px;
 }
 
+@media (max-width: 767.98px) {
+  .ftco-about .wrap img {
+    margin-left: 0;
+  }
+}
+
 .ftco-about .wrap:before {
   position: absolute;
   top: 40px;
